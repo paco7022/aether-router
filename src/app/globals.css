@@ -2,8 +2,8 @@
 
 :root {
   /* Core backgrounds */
-  --bg: #050510;
-  --bg-card: rgba(15, 15, 35, 0.6);
+  --bg: #04040d;
+  --bg-card: rgba(13, 12, 34, 0.55);
   --bg-card-solid: #0f0f23;
   --bg-hover: rgba(30, 30, 60, 0.5);
   --bg-input: rgba(10, 10, 25, 0.8);
@@ -16,8 +16,8 @@
 
   /* Text */
   --text: #e8eaf0;
-  --text-muted: #6b7094;
-  --text-dim: #464a6b;
+  --text-muted: #7a7fa6;
+  --text-dim: #4f5378;
 
   /* Aurora palette */
   --accent: #7c5bf5;
@@ -949,4 +949,621 @@ pre, code {
 .empty-halo > * {
   position: relative;
   z-index: 1;
+}
+
+/* =====================================================
+   Space theme (2026-12)
+   Art: Nano Banana 3 + Omni 1.2 Flash in Google Flow,
+   split into layers so each part animates on its own.
+   ===================================================== */
+
+.font-display {
+  font-family: var(--font-display), "Inter", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* ----- Global backdrop ----- */
+.space-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 90% at 70% 10%, #0b0a24 0%, #05050f 55%, #020208 100%);
+}
+
+.space-nebula {
+  position: absolute;
+  inset: -6%;
+  background: url("/space/nebula.webp") center / cover no-repeat;
+  opacity: 0.55;
+  animation: nebula-drift 90s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .space-nebula { background-image: url("/space/nebula-sm.webp"); }
+}
+
+@keyframes nebula-drift {
+  0% { transform: scale(1.04) translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: scale(1.1) translate3d(-2%, 1.5%, 0) rotate(1.2deg); }
+  100% { transform: scale(1.06) translate3d(1.5%, -1%, 0) rotate(-0.8deg); }
+}
+
+.space-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  mix-blend-mode: screen;
+}
+
+.space-glow-a {
+  width: 46vw;
+  height: 46vw;
+  left: -12vw;
+  top: -14vw;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.14), transparent 65%);
+  animation: aurora-drift-1 26s ease-in-out infinite;
+}
+
+.space-glow-b {
+  width: 52vw;
+  height: 40vw;
+  right: -14vw;
+  bottom: -16vw;
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.12), transparent 65%);
+  animation: aurora-drift-2 32s ease-in-out infinite;
+}
+
+.space-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.space-comet {
+  position: absolute;
+  top: 6%;
+  left: 100%;
+  width: 190px;
+  opacity: 0;
+  animation: comet-pass 42s linear infinite;
+  animation-delay: 6s;
+  will-change: transform, opacity;
+}
+
+.space-comet img {
+  width: 100%;
+  height: auto;
+  /* the art flies to the upper right; flip so it travels right-to-left, down the sky */
+  transform: scaleX(-1) rotate(-8deg);
+}
+
+@keyframes comet-pass {
+  0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  2% { opacity: 0.95; }
+  14% { opacity: 0.85; }
+  18% { transform: translate3d(-125vw, 46vh, 0) scale(1); opacity: 0; }
+  100% { transform: translate3d(-125vw, 46vh, 0) scale(1); opacity: 0; }
+}
+
+.space-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 85% 75% at 55% 45%, transparent 35%, rgba(2, 2, 8, 0.72) 100%),
+    linear-gradient(180deg, rgba(4, 4, 13, 0) 60%, rgba(4, 4, 13, 0.6) 100%);
+}
+
+/* ----- Glass cards: deeper glass + cursor spotlight + starlight rim ----- */
+/* Cursor spotlight: CardSpotlight feeds --mx/--my/--spot to the hovered card. Done as an
+   extra background layer because ::before/::after are already used by aurora-border,
+   shimmer-line and action-tile. */
+.glass-card {
+  background:
+    radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(139, 92, 246, calc(0.14 * var(--spot, 0))),
+      rgba(34, 211, 238, calc(0.05 * var(--spot, 0))) 40%,
+      transparent 70%
+    ),
+    var(--bg-card);
+}
+
+.glass-card-elevated {
+  background:
+    radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(139, 92, 246, calc(0.14 * var(--spot, 0))),
+      transparent 70%
+    ),
+    var(--bg-elevated);
+}
+
+.action-tile {
+  background:
+    radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(34, 211, 238, calc(0.1 * var(--spot, 0))),
+      transparent 70%
+    ),
+    rgba(255, 255, 255, 0.02);
+}
+
+.glass-card:hover,
+.glass-card-elevated:hover {
+  border-color: rgba(167, 139, 250, 0.18);
+}
+
+/* animate the existing shimmer top rule as a slow sweep */
+.shimmer-line::after {
+  background-size: 200% 100%;
+  animation: rule-sweep 7s linear infinite;
+}
+
+@keyframes rule-sweep {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* Stat cards lift a little and their icon gets an orbiting spark */
+.orbit-card {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.orbit-card:hover {
+  transform: translateY(-3px);
+}
+
+.stat-icon-orbit {
+  position: relative;
+}
+
+.stat-icon-orbit::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.07);
+  animation: gradient-rotate 18s linear infinite;
+}
+
+.stat-icon-orbit::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  top: -7px;
+  left: 50%;
+  margin-left: -2.5px;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  transform-origin: 2.5px 27px;
+  animation: gradient-rotate 6s linear infinite;
+}
+
+/* ----- Entry reveals ----- */
+.reveal,
+.reveal-children > * {
+  animation: reveal-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-children > *:nth-child(1) { animation-delay: 140ms; }
+.reveal-children > *:nth-child(2) { animation-delay: 200ms; }
+.reveal-children > *:nth-child(3) { animation-delay: 260ms; }
+.reveal-children > *:nth-child(4) { animation-delay: 320ms; }
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* ----- Dashboard hero with layered planet scene ----- */
+.space-hero .hero-card-inner {
+  min-height: 300px;
+  background:
+    radial-gradient(ellipse 60% 90% at 0% 50%, rgba(5, 5, 16, 0.96) 25%, rgba(5, 5, 16, 0.55) 60%, transparent 85%),
+    linear-gradient(135deg, rgba(10, 9, 28, 0.94), rgba(6, 6, 18, 0.96));
+}
+
+.space-hero .hero-card-inner::before {
+  z-index: 1;
+}
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 28%, #000 50%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 28%, #000 50%);
+}
+
+.hero-stage {
+  --px: 0;
+  --py: 0;
+  position: absolute;
+  right: -2%;
+  top: 50%;
+  width: max(66%, 600px);
+  aspect-ratio: 16 / 9;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 1023px) {
+  .hero-scene {
+    opacity: 0.55;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+  }
+  .hero-stage { right: -22%; top: 42%; width: 560px; }
+}
+
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(calc(var(--px) * var(--depth) * -1px), calc(var(--py) * var(--depth) * -1px), 0);
+}
+
+.hero-nebula {
+  position: absolute;
+  inset: -4%;
+  background: url("/space/nebula.webp") center / cover no-repeat;
+  animation: hero-nebula-breathe 24s ease-in-out infinite alternate;
+}
+
+@keyframes hero-nebula-breathe {
+  from { transform: scale(1); filter: hue-rotate(0deg) saturate(1); }
+  to { transform: scale(1.06) rotate(0.6deg); filter: hue-rotate(-14deg) saturate(1.15); }
+}
+
+.hero-planet {
+  position: absolute;
+  animation: planet-float 14s ease-in-out infinite;
+}
+
+.hero-planet img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.hero-planet-halo {
+  position: absolute;
+  left: 30%;
+  top: 8%;
+  width: 52%;
+  height: 84%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.35), rgba(34, 211, 238, 0.12) 45%, transparent 70%);
+  filter: blur(28px);
+  animation: halo-pulse 7s ease-in-out infinite;
+}
+
+@keyframes planet-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-0.6%, -2.2%, 0) rotate(-1.2deg); }
+}
+
+@keyframes halo-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+.hero-orbiter {
+  position: absolute;
+  aspect-ratio: 1;
+  will-change: transform, left, top;
+}
+
+.hero-orbiter img {
+  width: 100%;
+  height: auto;
+  user-select: none;
+  filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.18));
+}
+
+.hero-satellite {
+  aspect-ratio: 420 / 187;
+}
+
+.hero-sparkle {
+  position: absolute;
+  z-index: 5;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  background:
+    linear-gradient(90deg, transparent 45%, rgba(255, 255, 255, 0.95) 50%, transparent 55%),
+    linear-gradient(0deg, transparent 45%, rgba(255, 255, 255, 0.95) 50%, transparent 55%);
+  border-radius: 50%;
+  opacity: 0;
+  animation: sparkle 6s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 70%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  80% { opacity: 1; transform: scale(1) rotate(45deg); }
+  90% { opacity: 0; transform: scale(0.4) rotate(90deg); }
+}
+
+.mission-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(110, 231, 183, 0.92);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.aurora-text-flow {
+  background-image: linear-gradient(110deg, #22d3ee, #8b5cf6, #d946ef, #22d3ee);
+  background-size: 250% 100%;
+  animation: text-flow 8s linear infinite;
+}
+
+@keyframes text-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 250% 50%; }
+}
+
+/* ----- Quick action art ----- */
+.action-art {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+
+.action-art img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease;
+  animation: art-bob 5s ease-in-out infinite;
+}
+
+.action-tile:nth-child(2) .action-art img { animation-delay: -1.2s; }
+.action-tile:nth-child(3) .action-art img { animation-delay: -2.4s; }
+.action-tile:nth-child(4) .action-art img { animation-delay: -3.6s; }
+
+.action-tile:hover .action-art img {
+  transform: scale(1.28) translateY(-6px) rotate(-6deg);
+  filter: drop-shadow(0 10px 16px rgba(139, 92, 246, 0.45));
+}
+
+@keyframes art-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+
+/* ----- Empty state astronaut ----- */
+.empty-astronaut {
+  width: 104px;
+  animation: astro-drift 9s ease-in-out infinite;
+  filter: drop-shadow(0 18px 30px rgba(139, 92, 246, 0.25));
+}
+
+.empty-astronaut img { width: 100%; height: auto; }
+
+@keyframes astro-drift {
+  0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+  33% { transform: translate(6px, -10px) rotate(3deg); }
+  66% { transform: translate(-5px, -4px) rotate(-2deg); }
+}
+
+/* ----- Brand mark (crystal + orbit) ----- */
+.brand-mark {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 40%, rgba(139, 92, 246, 0.28), rgba(10, 10, 30, 0.6) 70%);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  box-shadow: 0 0 24px -6px rgba(139, 92, 246, 0.55);
+}
+
+.brand-mark img {
+  width: 78%;
+  height: auto;
+  animation: crystal-hover 4.5s ease-in-out infinite;
+}
+
+.brand-mark-sm { width: 28px; height: 28px; border-radius: 9px; }
+.brand-mark-lg { width: 48px; height: 48px; border-radius: 15px; }
+
+.brand-orbit {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  transform: rotateX(68deg);
+  animation: gradient-rotate 9s linear infinite;
+}
+
+.brand-orbit::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #67e8f9;
+  box-shadow: 0 0 8px #22d3ee;
+}
+
+@keyframes crystal-hover {
+  0%, 100% { transform: translateY(1px) rotate(-3deg); filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.6)); }
+  50% { transform: translateY(-2px) rotate(3deg); filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.75)); }
+}
+
+/* ----- Sidebar ----- */
+.sidebar-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(1px 1px at 20% 12%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 72% 28%, rgba(167, 139, 250, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 38% 52%, rgba(103, 232, 249, 0.7), transparent),
+    radial-gradient(1px 1px at 84% 66%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 14% 82%, rgba(240, 171, 252, 0.7), transparent),
+    radial-gradient(1px 1px at 58% 94%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(ellipse 120% 40% at 50% 0%, rgba(139, 92, 246, 0.08), transparent);
+  animation: twinkle-soft 6s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle-soft {
+  from { opacity: 0.35; }
+  to { opacity: 0.7; }
+}
+
+.nav-item-active {
+  box-shadow: 0 0 22px -8px rgba(139, 92, 246, 0.6), inset 0 0 12px -6px rgba(34, 211, 238, 0.35);
+}
+
+.nav-item:not(.nav-item-active):hover svg {
+  transform: translateX(1px) scale(1.08);
+}
+
+.nav-item svg {
+  transition: transform 0.25s ease;
+}
+
+/* ----- Launch loader ----- */
+.launch-loader {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+}
+
+.launch-loader img {
+  width: 56px;
+  height: auto;
+  animation: crystal-hover 2.4s ease-in-out infinite;
+}
+
+.launch-orbit {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-top-color: #22d3ee;
+  border-right-color: rgba(139, 92, 246, 0.6);
+  animation: gradient-rotate 1.4s linear infinite;
+}
+
+.launch-orbit-2 {
+  inset: 12px;
+  border-top-color: #d946ef;
+  border-right-color: transparent;
+  border-left-color: rgba(34, 211, 238, 0.4);
+  animation-duration: 2.2s;
+  animation-direction: reverse;
+}
+
+.loading-dots::after {
+  content: "";
+  animation: dots 1.4s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0% { content: ""; }
+  25% { content: "."; }
+  50% { content: ".."; }
+  75% { content: "..."; }
+}
+
+/* ----- Auth hero video (login / register) ----- */
+.auth-space {
+  background: #04040d url("/space/nebula.webp") 60% 30% / cover no-repeat;
+}
+.auth-space::before,
+.auth-space::after { z-index: 1; }
+
+/* The loop is 16:9 but the panel is portrait: show it wide and anchored bottom-right so
+   the planet sits under the copy instead of filling the whole panel. */
+.auth-video {
+  position: absolute;
+  right: -20%;
+  bottom: -12%;
+  width: 162%;
+  max-width: none; /* Tailwind preflight caps <video> at 100% */
+  height: auto;
+  aspect-ratio: 16 / 9;
+  z-index: 0;
+  -webkit-mask-image: radial-gradient(ellipse 60% 65% at 68% 55%, #000 55%, transparent 80%);
+  mask-image: radial-gradient(ellipse 60% 65% at 68% 55%, #000 55%, transparent 80%);
+}
+
+.auth-video-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(4, 4, 13, 0.88) 0%, rgba(4, 4, 13, 0.55) 45%, rgba(4, 4, 13, 0.05) 100%),
+    linear-gradient(0deg, rgba(4, 4, 13, 0.85) 0%, transparent 30%),
+    linear-gradient(180deg, rgba(4, 4, 13, 0.6) 0%, transparent 30%);
+}
+
+.auth-astronaut {
+  position: absolute;
+  z-index: 2;
+  right: 7%;
+  top: 9%;
+  width: 120px;
+  height: auto;
+  opacity: 0.92;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.6));
+  animation: astro-drift 11s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ----- Respect reduced motion everywhere ----- */
+@media (prefers-reduced-motion: reduce) {
+  .space-nebula,
+  .space-glow,
+  .space-comet,
+  .hero-nebula,
+  .hero-planet,
+  .hero-planet-halo,
+  .hero-sparkle,
+  .aurora-text-flow,
+  .action-art img,
+  .empty-astronaut,
+  .brand-mark img,
+  .brand-orbit,
+  .sidebar-stars,
+  .stat-icon-orbit::before,
+  .stat-icon-orbit::after,
+  .shimmer-line::after,
+  .auth-astronaut,
+  .reveal,
+  .reveal-children > * {
+    animation: none !important;
+  }
+  .space-comet { display: none; }
 }

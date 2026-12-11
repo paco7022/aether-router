@@ -6,6 +6,7 @@ import { getFingerprint } from "@/lib/fingerprint";
 import { checkFingerprintBan } from "@/lib/hooks/useFingerprint";
 import Link from "next/link";
 import { AuthHero } from "@/components/AuthHero";
+import { SpaceBackdrop } from "@/components/space/SpaceBackdrop";
 import { publicUrl } from "@/lib/public-endpoints";
 
 export default function RegisterPage() {
@@ -104,10 +105,7 @@ export default function RegisterPage() {
       <AuthHero />
 
       <div className="relative flex items-center justify-center px-6 py-12 lg:py-8 min-h-screen lg:min-h-0">
-        <div className="aurora-bg lg:hidden">
-          <div className="aurora-orb-1" />
-          <div className="aurora-orb-2" />
-        </div>
+        <SpaceBackdrop comet={false} />
         <div className="noise-overlay" />
 
         <div className="w-full max-w-md relative z-10 animate-in">
@@ -189,7 +187,7 @@ export default function RegisterPage() {
                 <div className="w-full border-t border-white/[0.06]" />
               </div>
               <div className="relative flex justify-center text-xs">
-                <span className="px-3 text-[var(--text-dim)]" style={{ background: "var(--bg)" }}>or with email</span>
+                <span className="px-3 py-0.5 rounded-full text-[var(--text-dim)] border border-white/[0.06] backdrop-blur-md" style={{ background: "rgba(8, 8, 22, 0.85)" }}>or with email</span>
               </div>
             </div>
 

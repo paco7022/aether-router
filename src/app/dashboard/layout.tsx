@@ -8,6 +8,8 @@ import { Sidebar } from "@/components/Sidebar";
 import { FingerprintCapture } from "@/components/FingerprintCapture";
 import { FreeTierEndedBanner } from "@/components/FreeTierEndedBanner";
 import { isAdmin as checkAdmin } from "@/lib/admin";
+import { SpaceBackdrop } from "@/components/space/SpaceBackdrop";
+import { CardSpotlight } from "@/components/space/CardSpotlight";
 
 export default function DashboardLayout({
   children,
@@ -74,22 +76,17 @@ export default function DashboardLayout({
   if (loading || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="aurora-bg">
-          <div className="aurora-orb-1" />
-          <div className="aurora-orb-2" />
-        </div>
-        <div className="noise-overlay" />
+        <SpaceBackdrop comet={false} />
         <div className="relative z-10 text-center">
-          <div
-            className="w-10 h-10 rounded-xl mx-auto mb-3 flex items-center justify-center animate-pulse"
-            style={{
-              background: "linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(139, 92, 246, 0.3))",
-              border: "1px solid rgba(139, 92, 246, 0.2)",
-            }}
-          >
-            <span className="aurora-text font-bold">A</span>
+          <div className="launch-loader mx-auto mb-5">
+            <span className="launch-orbit" />
+            <span className="launch-orbit launch-orbit-2" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/space/crystal.webp" alt="" width={56} height={55} />
           </div>
-          <p className="text-sm text-[var(--text-muted)]">Loading...</p>
+          <p className="text-[11px] uppercase tracking-[0.3em] text-[var(--text-muted)]">
+            Establishing uplink<span className="loading-dots" />
+          </p>
         </div>
       </div>
     );
@@ -97,13 +94,10 @@ export default function DashboardLayout({
 
   return (
     <div className="flex min-h-screen relative">
-      {/* Aurora background */}
-      <div className="aurora-bg">
-        <div className="aurora-orb-1" />
-        <div className="aurora-orb-2" />
-      </div>
-      {/* Noise overlay */}
+      {/* Deep-space backdrop: nebula plate + animated starfield + comet */}
+      <SpaceBackdrop />
       <div className="noise-overlay" />
+      <CardSpotlight />
 
       <Sidebar
         user={user}
@@ -128,15 +122,10 @@ export default function DashboardLayout({
             </svg>
           </button>
           <div className="flex items-center gap-2">
-            <div
-              className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold"
-              style={{
-                background: "linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(139, 92, 246, 0.3))",
-                border: "1px solid rgba(139, 92, 246, 0.2)",
-              }}
-            >
-              <span className="aurora-text">A</span>
-            </div>
+            <span className="brand-mark brand-mark-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/space/crystal.webp" alt="" width={22} height={22} />
+            </span>
             <span className="text-sm font-bold text-white/90">Aether Router</span>
           </div>
         </div>

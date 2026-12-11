@@ -44,21 +44,33 @@ const features = [
 
 export function AuthHero() {
   return (
-    <div className="relative mesh-hero hidden lg:flex flex-col justify-between p-10 xl:p-14 overflow-hidden">
+    <div className="relative mesh-hero auth-space hidden lg:flex flex-col justify-between p-10 xl:p-14 overflow-hidden">
+      {/* Nano Banana 3 still animated with Omni 1.2 Flash in Google Flow, ping-pong looped */}
+      <video
+        className="auth-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/space/planet-poster.jpg"
+        aria-hidden
+      >
+        <source src="/space/planet-loop.webm" type="video/webm" />
+        <source src="/space/planet-loop.mp4" type="video/mp4" />
+      </video>
+      <div className="auth-video-shade" aria-hidden />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="auth-astronaut" src="/space/astronaut.webp" alt="" width={170} height={245} aria-hidden />
       <div className="relative z-10">
         <div className="flex items-center gap-3 mb-14">
-          <div
-            className="w-11 h-11 rounded-2xl flex items-center justify-center text-lg font-bold"
-            style={{
-              background: "linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(139, 92, 246, 0.3))",
-              border: "1px solid rgba(139, 92, 246, 0.25)",
-              boxShadow: "0 0 40px -8px rgba(139, 92, 246, 0.4)",
-            }}
-          >
-            <span className="aurora-text">A</span>
-          </div>
+          <span className="brand-mark brand-mark-lg">
+            <span className="brand-orbit" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/space/crystal.webp" alt="" width={38} height={38} />
+          </span>
           <div>
-            <h1 className="text-lg font-bold tracking-tight text-white/95">Aether Router</h1>
+            <h1 className="font-display text-lg font-bold tracking-tight text-white/95">Aether Router</h1>
             <p className="text-[10px] text-[var(--text-dim)] tracking-[0.2em] uppercase">AI model proxy</p>
           </div>
         </div>
@@ -74,7 +86,7 @@ export function AuthHero() {
             <span className="text-[10px] text-emerald-300/90 uppercase tracking-[0.15em] font-medium">Proxy operational</span>
           </div>
 
-          <h2 className="text-4xl xl:text-5xl font-bold tracking-tight text-white/95 leading-[1.05]">
+          <h2 className="font-display text-4xl xl:text-5xl font-bold tracking-tight text-white/95 leading-[1.05]">
             One <span className="aurora-text">router</span> for <br /> all your models.
           </h2>
           <p className="mt-5 text-[15px] text-[var(--text-muted)] leading-relaxed">

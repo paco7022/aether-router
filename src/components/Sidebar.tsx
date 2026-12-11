@@ -132,7 +132,7 @@ const nav = [
   { href: "/dashboard/analytics", label: "Analytics", icon: icons.analytics },
   { href: "/dashboard/billing", label: "Billing", icon: icons.billing },
   { href: "/dashboard/enterprise", label: "Enterprise", icon: icons.enterprise },
-  { href: "/dashboard/referrals", label: "Referrals", icon: icons.referrals },
+  { href: "/dashboard/referrals", label: "Friend code", icon: icons.referrals },
   { href: "/dashboard/discord", label: "Discord", icon: icons.discord },
   { href: "/dashboard/kiro/contribute", label: "Kiro Pool", icon: icons.kiro },
   { href: "/dashboard/docs", label: "Docs", icon: icons.docs },
@@ -177,12 +177,14 @@ export function Sidebar({
           open ? "translate-x-0" : "-translate-x-full"
         }`}
         style={{
-          background: "rgba(8, 8, 24, 0.9)",
-          backdropFilter: "blur(24px)",
-          WebkitBackdropFilter: "blur(24px)",
-          borderRight: "1px solid rgba(255, 255, 255, 0.04)",
+          background: "linear-gradient(180deg, rgba(9, 8, 28, 0.82), rgba(5, 5, 16, 0.9))",
+          backdropFilter: "blur(22px) saturate(140%)",
+          WebkitBackdropFilter: "blur(22px) saturate(140%)",
+          borderRight: "1px solid rgba(255, 255, 255, 0.05)",
         }}
       >
+        {/* faint constellation texture behind the nav */}
+        <div className="sidebar-stars" aria-hidden />
         {/* Aurora shimmer line at top */}
         <div
           className="absolute top-0 left-0 right-0 h-[1px]"
@@ -202,18 +204,13 @@ export function Sidebar({
         {/* Logo */}
         <div className="p-5 border-b border-white/[0.04]">
           <div className="flex items-center gap-3">
-            <div
-              className="w-9 h-9 rounded-xl flex items-center justify-center text-sm font-bold relative"
-              style={{
-                background: "linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(139, 92, 246, 0.3))",
-                border: "1px solid rgba(139, 92, 246, 0.2)",
-                boxShadow: "0 0 20px -4px rgba(139, 92, 246, 0.2)",
-              }}
-            >
-              <span className="aurora-text font-bold">A</span>
-            </div>
+            <span className="brand-mark">
+              <span className="brand-orbit" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/space/crystal.webp" alt="" width={30} height={30} />
+            </span>
             <div className="min-w-0 flex-1">
-              <h1 className="text-[15px] font-bold tracking-tight text-white/90">Aether Router</h1>
+              <h1 className="font-display text-[15px] font-bold tracking-tight text-white/90">Aether Router</h1>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="live-dot" style={{ width: 6, height: 6 }} />
                 <p className="text-[10px] text-emerald-300/80 tracking-[0.15em] uppercase">online</p>
@@ -284,9 +281,9 @@ export function Sidebar({
                 key={item.href}
                 href={item.href}
                 onClick={onClose}
-                className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200 relative ${
+                className={`nav-item group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200 relative ${
                   active
-                    ? "text-white"
+                    ? "nav-item-active text-white"
                     : "text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-white/[0.03]"
                 }`}
                 style={active ? {

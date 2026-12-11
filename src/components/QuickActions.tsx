@@ -5,6 +5,8 @@ type Action = {
   label: string;
   hint: string;
   icon: React.ReactNode;
+  /** Optional floating illustration (public path) shown instead of the icon. */
+  image?: string;
   tone: "violet" | "cyan" | "teal" | "emerald";
 };
 
@@ -25,14 +27,26 @@ const toneBorder: Record<Action["tone"], string> = {
 export function QuickActions({ actions }: { actions: Action[] }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-      {actions.map((a) => (
-        <Link key={a.href} href={a.href} className="action-tile">
-          <div
-            className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-            style={{ background: toneBg[a.tone], border: `1px solid ${toneBorder[a.tone]}` }}
-          >
-            {a.icon}
-          </div>
+      {actions.map((a, i) => (
+        <Link
+          key={a.href}
+          href={a.href}
+          className="action-tile group reveal"
+          style={{ ["--reveal-delay" as string]: `${200 + i * 70}ms` }}
+        >
+          {a.image ? (
+            <div className="action-art shrink-0" style={{ background: toneBg[a.tone], borderColor: toneBorder[a.tone] }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={a.image} alt="" loading="lazy" draggable={false} />
+            </div>
+          ) : (
+            <div
+              className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+              style={{ background: toneBg[a.tone], border: `1px solid ${toneBorder[a.tone]}` }}
+            >
+              {a.icon}
+            </div>
+          )}
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-white/90 truncate">{a.label}</p>
             <p className="text-[11px] text-[var(--text-muted)] truncate">{a.hint}</p>

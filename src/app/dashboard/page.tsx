@@ -120,8 +120,8 @@ export default async function DashboardPage() {
         usagePctToday={usagePctToday}
       />
 
-      {/* Stats row — asymmetric */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      {/* Stats row */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 reveal-children">
         <StatCard
           label="Requests · 7d"
           value={requests7d}
@@ -180,6 +180,7 @@ export default async function DashboardPage() {
           actions={[
             {
               href: "/dashboard/api-keys",
+              image: "/space/crystal.webp",
               label: "Create API key",
               hint: "Generate credentials",
               tone: "violet",
@@ -191,6 +192,7 @@ export default async function DashboardPage() {
             },
             {
               href: "/dashboard/chat",
+              image: "/space/astronaut.webp",
               label: "Try in Chat",
               hint: "Integrated playground",
               tone: "cyan",
@@ -202,6 +204,7 @@ export default async function DashboardPage() {
             },
             {
               href: "/dashboard/billing",
+              image: "/space/rocket.webp",
               label: "Buy credits",
               hint: "Top up your balance",
               tone: "teal",
@@ -214,6 +217,7 @@ export default async function DashboardPage() {
             },
             {
               href: "/dashboard/docs",
+              image: "/space/satellite.webp",
               label: "Read docs",
               hint: "Endpoints and examples",
               tone: "emerald",
@@ -231,7 +235,7 @@ export default async function DashboardPage() {
       {/* Activity + plan peek */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Timeline */}
-        <div className="lg:col-span-2 glass-card shimmer-line overflow-hidden">
+        <div className="lg:col-span-2 glass-card shimmer-line overflow-hidden reveal" style={{ ["--reveal-delay" as string]: "320ms" }}>
           <div className="p-5 border-b border-white/[0.04] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="live-dot" />
@@ -286,13 +290,12 @@ export default async function DashboardPage() {
               </ul>
             </div>
           ) : (
-            <div className="p-16 text-center">
-              <div className="empty-halo mx-auto mb-4">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(200, 200, 240, 0.7)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-                </svg>
+            <div className="p-12 text-center">
+              <div className="empty-astronaut mx-auto mb-4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/space/astronaut.webp" alt="" width={120} height={173} loading="lazy" />
               </div>
-              <p className="text-sm font-medium text-white/70 mb-1">No activity yet</p>
+              <p className="text-sm font-medium text-white/70 mb-1">Quiet orbit so far</p>
               <p className="text-xs text-[var(--text-dim)] max-w-xs mx-auto mb-4">
                 Create an API key and start making requests to see your history here.
               </p>
@@ -307,7 +310,7 @@ export default async function DashboardPage() {
         </div>
 
         {/* Usage pulse */}
-        <div className="glass-card shimmer-line p-5">
+        <div className="glass-card shimmer-line p-5 reveal" style={{ ["--reveal-delay" as string]: "400ms" }}>
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-white/90">Pulse · 7 days</h3>
             <span className="text-[10px] text-[var(--text-dim)] uppercase tracking-wider">credits/day</span>

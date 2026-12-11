@@ -1,4 +1,5 @@
 import { Sparkline } from "./Sparkline";
+import { CountUp } from "./space/CountUp";
 
 type Tone = "cyan" | "violet" | "teal" | "emerald" | "amber";
 
@@ -62,11 +63,11 @@ export function StatCard({
   const t = toneStyles[tone];
 
   return (
-    <div className={`glass-card aurora-border shimmer-line p-5 ${t.glow} group ${featured ? "col-span-1 sm:col-span-2" : ""}`}>
+    <div className={`glass-card aurora-border shimmer-line orbit-card p-5 ${t.glow} group ${featured ? "col-span-1 sm:col-span-2" : ""}`}>
       <div className="flex items-start justify-between mb-4">
         <p className="text-xs text-[var(--text-muted)] uppercase tracking-wider font-medium">{label}</p>
         <div
-          className="stat-icon"
+          className="stat-icon stat-icon-orbit"
           style={{
             background: `color-mix(in srgb, ${t.icon} 12%, transparent)`,
             border: `1px solid ${t.border}`,
@@ -80,7 +81,7 @@ export function StatCard({
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
           <p className={`${featured ? "text-4xl" : "text-3xl"} font-bold text-white/90 tracking-tight number-reveal`}>
-            {typeof value === "number" ? value.toLocaleString() : value}
+            {typeof value === "number" ? <CountUp value={value} /> : value}
           </p>
           <div className="flex items-center gap-2 mt-1.5">
             {subtitle && (
